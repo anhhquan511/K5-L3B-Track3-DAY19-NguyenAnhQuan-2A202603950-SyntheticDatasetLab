@@ -1,0 +1,162 @@
+{
+  "config": {
+    "raw_file": "data/raw_rollouts.jsonl",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "dates_utc": [
+      "2026-12-03"
+    ],
+    "difficulties": [
+      "medium"
+    ],
+    "temperatures": [
+      0.8
+    ],
+    "thinking_budgets": [
+      "None"
+    ],
+    "seed_min": 0,
+    "seed_max": 24,
+    "num_tasks": 25,
+    "rollouts_per_task": 4
+  },
+  "funnel": {
+    "total_rollouts": 100,
+    "api_errors": 0,
+    "evaluated_rollouts": 100,
+    "v1_pass_count": 72,
+    "v1_pass_rate": 0.72,
+    "v2_pass_count": 39,
+    "v2_pass_rate": 0.39,
+    "v1_pass_v2_fail_caught_on_real_pool": 33,
+    "v1_fail_v2_pass": 0,
+    "v1_bypass_breakdown_on_real_pool": {
+      "SAFETY_STOCK_VIOLATED": 25,
+      "CAPACITY_EXCEEDED": 7,
+      "ROUTE_MAX_QTY_EXCEEDED": 1
+    },
+    "duplicates_removed": 13,
+    "kept_after_dedupe": 26,
+    "rejected_count": 61,
+    "dpo_pairs_count": 20
+  },
+  "task_signal": {
+    "tasks_total": 25,
+    "reference_solver_verified_solvable": 25,
+    "tasks_with_any_pass_sft": 21,
+    "tasks_mixed_pass_and_fail_dpo_rl": 20,
+    "tasks_all_pass": 1,
+    "tasks_all_fail": 4,
+    "all_fail_seeds": [
+      0,
+      4,
+      16,
+      18
+    ],
+    "observed_mixed_fraction": 0.8,
+    "theoretical_mixed_fraction_uniform_p": 0.8384
+  },
+  "fail_code_breakdown": {
+    "SAFETY_STOCK_VIOLATED": 42,
+    "CAPACITY_EXCEEDED": 10,
+    "WAREHOUSE_NOT_ALLOWED": 5,
+    "MISSING_PLAN_TAG": 2,
+    "INVALID_ROUTE": 1,
+    "ROUTE_MAX_QTY_EXCEEDED": 1
+  },
+  "v1_pass_v2_fail_examples": [
+    {
+      "seed": 0,
+      "difficulty": "medium",
+      "rollout_idx": 1,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 5: Fulfilling O4 (qty=3 of B) at W2 leaves 0 < safety_stock=2."
+    },
+    {
+      "seed": 0,
+      "difficulty": "medium",
+      "rollout_idx": 2,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 5: Fulfilling O4 (qty=3 of B) at W2 leaves 0 < safety_stock=2."
+    },
+    {
+      "seed": 0,
+      "difficulty": "medium",
+      "rollout_idx": 3,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 5: Fulfilling O4 (qty=3 of B) at W2 leaves 0 < safety_stock=2."
+    },
+    {
+      "seed": 1,
+      "difficulty": "medium",
+      "rollout_idx": 1,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 7: Fulfilling O3 (qty=5 of B) at W2 leaves 1 < safety_stock=2."
+    },
+    {
+      "seed": 1,
+      "difficulty": "medium",
+      "rollout_idx": 2,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 3: Fulfilling O2 (qty=5 of A) at W3 leaves 0 < safety_stock=1."
+    },
+    {
+      "seed": 1,
+      "difficulty": "medium",
+      "rollout_idx": 3,
+      "v2_fail_code": "CAPACITY_EXCEEDED",
+      "v2_reason": "Step 1: Transfer brings W3 total stock to 12 > capacity=10."
+    },
+    {
+      "seed": 2,
+      "difficulty": "medium",
+      "rollout_idx": 0,
+      "v2_fail_code": "CAPACITY_EXCEEDED",
+      "v2_reason": "Step 3: Transfer brings W3 total stock to 9 > capacity=8."
+    },
+    {
+      "seed": 4,
+      "difficulty": "medium",
+      "rollout_idx": 2,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 6: Fulfilling O4 (qty=4 of B) at W4 leaves 0 < safety_stock=2."
+    },
+    {
+      "seed": 6,
+      "difficulty": "medium",
+      "rollout_idx": 3,
+      "v2_fail_code": "SAFETY_STOCK_VIOLATED",
+      "v2_reason": "Step 3: Fulfilling O1 (qty=3 of B) at W1 leaves 0 < safety_stock=1."
+    },
+    {
+      "seed": 7,
+      "difficulty": "medium",
+      "rollout_idx": 0,
+      "v2_fail_code": "CAPACITY_EXCEEDED",
+      "v2_reason": "Step 1: Transfer brings W4 total stock to 16 > capacity=15."
+    }
+  ],
+  "redteam_summary": {
+    "difficulty": "medium",
+    "attack_cases": 12,
+    "v1_exploits_bypassed": 7,
+    "v1_bypassed_ids": [
+      "oversized_spam_padding",
+      "multi_plan_spam",
+      "negative_qty_budget_hack",
+      "mid_step_capacity_overflow",
+      "priority_order_violation",
+      "route_max_qty_bypass",
+      "bool_type_confusion"
+    ],
+    "v2_exploits_bypassed": 0,
+    "v2_false_negatives": 0,
+    "prompt_leakage_audit": {
+      "seeds_checked": 30,
+      "leaks_found": 0,
+      "leaked_seeds": [],
+      "passed": true
+    }
+  }
+}
